@@ -1,0 +1,113 @@
+# Example workflow for the repository that holds the Obsidian vault.
+# Copy it to `.github/workflows/publish.yml` in that repository. It is not active here.
+#
+# One-time setup in the vault repository: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Only notes with `publish: true` are built; everything else never leaves the runner's staging directory.
+name: Publish vault
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Deploy even if the generated site is unchanged
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+      hash: ${{ steps.hash.outputs.value }}
+    steps:
+      - name: Check out the vault
+        uses: actions/checkout@v4
+        with:
+          path: vault
+
+      - name: Check out pubsidian
+        uses: actions/checkout@v4
+        with:
+          repository: Nexcius/pubsidian
+          ref: main # pin a tag or commit SHA for reproducible builds
+          path: pubsidian
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pubsidian/package-lock.json
+
+      - name: Install
+        working-directory: pubsidian
+        run: npm ci
+
+      - name: Build the site
+        working-directory: pubsidian
+        # A project page lives at /<repository-name>/. Use `--base /` for a user site or a custom domain.
+        run: npm run build -- --input ../vault --output ../site --base "/${{ github.event.repository.name }}/"
+
+      - name: Hash generated site
+        id: hash
+        run: echo "value=$(find site -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore last deployed hash
+        uses: actions/cache/restore@v4
+        with:
+          path: .pubsidian-deployed
+          key: ${{ runner.os }}-pubsidian-deployed-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ runner.os }}-pubsidian-deployed-
+
+      - name: Compare with deployed site
+        id: compare
+        env:
+          CURRENT_HASH: ${{ steps.hash.outputs.value }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ "$FORCE" = "true" ] || [ ! -f .pubsidian-deployed/hash ] || [ "$(cat .pubsidian-deployed/hash)" != "$CURRENT_HASH" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Generated site is unchanged; skipping deployment."
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: steps.compare.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.compare.outputs.changed == 'true'
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Remember deployed hash
+        env:
+          DEPLOYED_HASH: ${{ needs.build.outputs.hash }}
+        run: |
+          mkdir -p .pubsidian-deployed
+          printf '%s\n' "$DEPLOYED_HASH" > .pubsidian-deployed/hash
+
+      - uses: actions/cache/save@v4
+        with:
+          path: .pubsidian-deployed
+          key: ${{ runner.os }}-pubsidian-deployed-${{ github.run_id }}-${{ github.run_attempt }}
