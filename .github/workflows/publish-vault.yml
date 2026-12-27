@@ -57,7 +57,7 @@ jobs:
       - name: Build the site
         working-directory: pubsidian
         # A project page lives at /<repository-name>/. Use `--base /` for a user site or a custom domain.
-        run: npm run build -- --input ../vault --output ../site --base "/${{ github.event.repository.name }}/"
+        run: npm run build -- --input ../vault/published-vault --output ../site --base /
 
       - name: Hash generated site
         id: hash
