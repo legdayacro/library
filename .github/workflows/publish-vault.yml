@@ -41,6 +41,7 @@ jobs:
         with:
           repository: Nexcius/pubsidian
           ref: main # pin a tag or commit SHA for reproducible builds
+          token: ${{ secrets.PUBSIDIAN_READ_TOKEN }}
           path: pubsidian
 
       - uses: actions/setup-node@v4
