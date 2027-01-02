@@ -4,7 +4,7 @@ pub-public: true
 pub-generator: training-plan
 ---
 
-# Helkroppsprogram – 2 økter per uke
+# Henrik – Helkroppsprogram – 2 økter per uke
 
 35–45 minutter per økt. Ha minst én hviledag mellom øktene.
 

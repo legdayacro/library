@@ -2,9 +2,10 @@
 publish: true
 pub-generator: training-plan
 pub-public: true
+pub-rest: 2m
 ---
 
-# Upper / Lower Training Plan
+# Jules' Upper / Lower Training Plan
 
 ## Session: Upper A
 
@@ -12,16 +13,16 @@ Warm-up: Banded Serratus Raises 1x3; Slow Scapular Push-Ups 1x5; Slow Scapular P
 
 ### Workout
 
-| Exercise | Prescription |
-|---|---|
-| Pull-Ups | 1x3-5 + 3x5-8 |
-| Barbell Bench Press | 3x4-6 |
-| T-Bar Row | 3x6-10 |
-| Cable Lateral Raises | 3x12-20 |
-| A1. Face Pull | 2x15-20 |
-| A2. Cable Serratus Punch | 2x12-20 |
-| Back-Supported Dumbbell Curl | 2x8-12 |
-| Slow, Eccentric Barbell Wrist Curls | 2x12-15 |
+| Exercise                            | Prescription  |
+| ----------------------------------- | ------------- |
+| Pull-Ups                            | 1x3-5 + 3x5-8 |
+| Barbell Bench Press                 | 3x4-6         |
+| T-Bar Row                           | 3x6-10        |
+| Cable Lateral Raises                | 3x12-20       |
+| A1. Face Pull                       | 2x15-20       |
+| A2. Cable Serratus Punch            | 2x12-20       |
+| Back-Supported Dumbbell Curl        | 2x8-12        |
+| Slow, Eccentric Barbell Wrist Curls | 2x12-15       |
 
 ## Session: Upper B
 
