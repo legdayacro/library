@@ -1,9 +1,9 @@
 ---
 publish: true
-generator: routine
-public: true
-transition: 5s
-id: compression-and-mobility
+pub-generator: routine
+pub-public: true
+pub-transition: 5s
+pub-slug: compression-and-mobility
 ---
 
 # Compression & Mobility

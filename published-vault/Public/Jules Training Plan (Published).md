@@ -1,21 +1,14 @@
 ---
 publish: true
-generator: training-plan
-public: true
+pub-generator: training-plan
+pub-public: true
 ---
 
 # Upper / Lower Training Plan
 
 ## Session: Upper A
 
-### Warm-up
-
-| Exercise | Prescription |
-|---|---|
-| Banded Serratus Raises | 1x3 |
-| Slow Scapular Push-Ups | 1x5 |
-| Slow Scapular Pull-Ups | 1x5 |
-| Supine Hollow Hold (Open Position) | 1x30s |
+Warm-up: Banded Serratus Raises 1x3; Slow Scapular Push-Ups 1x5; Slow Scapular Pull-Ups 1x5; Supine Hollow Hold (Open Position) 1x30s.
 
 ### Workout
 
@@ -32,14 +25,7 @@ public: true
 
 ## Session: Upper B
 
-### Warm-up
-
-| Exercise | Prescription |
-|---|---|
-| Banded Serratus Raises | 1x3 |
-| Slow Scapular Push-Ups | 1x5 |
-| Slow Scapular Pull-Ups | 1x5 |
-| Supine Hollow Hold (Open Position) | 1x30s |
+Warm-up: Banded Serratus Raises 1x3; Slow Scapular Push-Ups 1x5; Slow Scapular Pull-Ups 1x5; Supine Hollow Hold (Open Position) 1x30s.
 
 ### Workout
 
@@ -56,14 +42,7 @@ public: true
 
 ## Session: Lower A
 
-### Warm-up
-
-| Exercise | Prescription |
-|---|---|
-| Cossack Squat | 1x5/side |
-| Glute Bridge | 1x5 reps for 5s |
-| McGill Curl | 1x3 reps for 5s |
-| Pogo Jumps | 1x20 |
+Warm-up: Cossack Squat 1x5/side; Glute Bridge 1x5 reps for 5s; McGill Curl 1x3 reps for 5s; Pogo Jumps 1x20.
 
 ### Workout
 
@@ -80,14 +59,7 @@ public: true
 
 ## Session: Lower B
 
-### Warm-up
-
-| Exercise | Prescription |
-|---|---|
-| Cossack Squat | 1x5/side |
-| Glute Bridge | 1x5 reps for 5s |
-| McGill Curl | 1x3 reps for 5s |
-| Pogo Jumps | 1x20 |
+Warm-up: Cossack Squat 1x5/side; Glute Bridge 1x5 reps for 5s; McGill Curl 1x3 reps for 5s; Pogo Jumps 1x20.
 
 ### Workout
 

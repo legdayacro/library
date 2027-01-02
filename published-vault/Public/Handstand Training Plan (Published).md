@@ -1,9 +1,9 @@
 ---
 publish: true
-id: handstand-training-plan
-generator: training-plan
-weighted: false
-public: true
+pub-slug: handstand-training-plan
+pub-generator: training-plan
+pub-track: auto -weight
+pub-public: true
 ---
 # Handstand Training Plan
 
@@ -13,17 +13,17 @@ Use appropriate wall support or spotting for advanced skills. Stop if you experi
 
 ### Practice
 
-| Exercise | Prescription | Notes |
-|---|---|---|
-| Seated Frog Compression Drill | Not specified | |
-| Entries + Slow Negatives | 2x4 | Land closer than where you started. |
-| Half Pike Jump and Half Pike Negatives | 2x1/side | |
-| Zombie Press from Floor | 3x1 | |
-| Press to Elevated Surface | 3x1 | |
-| Straddle Press Wall Taps | 3x1 | Belly to wall. |
-| Straight to Straddle-Pike OAHS Shifts | 2x1/side | |
-| Straddle-Pike OAHS Hold | 2x10s/side | Belly to wall; one hold per side per set. |
-| Handstand Holds | 2x30s | Straddle pike and straight; two holds total. |
+| Exercise                               | Prescription  | Notes                                        |
+| -------------------------------------- | ------------- | -------------------------------------------- |
+| Seated Frog Compression Drill          | Not specified |                                              |
+| Entries + Slow Negatives               | 2x4           | Land closer than where you started.          |
+| Half Pike Jump and Half Pike Negatives | 2x1/side      |                                              |
+| Zombie Press from Floor                | 3x1           |                                              |
+| Press to Elevated Surface              | 3x1           |                                              |
+| Straddle Press Wall Taps               | 3x1           | Belly to wall.                               |
+| Straight to Straddle-Pike OAHS Shifts  | 2x1/side      |                                              |
+| Straddle-Pike OAHS Hold                | 2x10s/side    | Belly to wall; one hold per side per set.    |
+| Handstand Holds                        | 2x30s         | Straddle pike and straight; two holds total. |
 
 ## Session: Day 2 — One-Arm Handstand Focus
 

@@ -1,7 +1,7 @@
 ---
 publish: true
-public: true
-generator: training-plan
+pub-public: true
+pub-generator: training-plan
 ---
 
 # Helkroppsprogram – 2 økter per uke
